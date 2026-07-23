@@ -1,0 +1,28 @@
+<svg width="1728" height="1117" viewBox="0 0 1728 1117" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_407_1144)">
+<rect width="1728" height="1117" fill="#070D17" style="fill:#070D17;fill:color(display-p3 0.0275 0.0510 0.0902);fill-opacity:1;"/>
+<line x1="966.5" y1="1117" x2="966.5" y2="27" stroke="url(#paint0_linear_407_1144)" stroke-opacity="0.2" style=""/>
+<line x1="1728" y1="145.5" x2="-21" y2="145.5" stroke="url(#paint1_linear_407_1144)" stroke-opacity="0.15" style=""/>
+<line x1="1728" y1="967.5" x2="-21" y2="967.5" stroke="url(#paint2_linear_407_1144)" stroke-opacity="0.15" style=""/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_407_1144" x1="967.5" y1="27" x2="967.5" y2="1117" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0" style="stop-color:none;stop-opacity:0;"/>
+<stop offset="0.160552" stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+<stop offset="1" stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+</linearGradient>
+<linearGradient id="paint1_linear_407_1144" x1="1728" y1="144.5" x2="-21" y2="144.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.953185" style="stop-color:white;stop-opacity:0.953185;"/>
+<stop offset="0.803213" stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+<stop offset="1" stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+</linearGradient>
+<linearGradient id="paint2_linear_407_1144" x1="1728" y1="966.5" x2="-21" y2="966.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.953185" style="stop-color:white;stop-opacity:0.953185;"/>
+<stop offset="0.803213" stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+<stop offset="1" stop-color="white" style="stop-color:white;stop-opacity:1;"/>
+</linearGradient>
+<clipPath id="clip0_407_1144">
+<rect width="1728" height="1117" fill="white" style="fill:white;fill-opacity:1;"/>
+</clipPath>
+</defs>
+</svg>

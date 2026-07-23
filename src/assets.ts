@@ -1,0 +1,52 @@
+/** Public CRED CDN assets mirrored locally under /cred for the interview clone */
+export const assets = {
+  heroVideo: "/cred/hero-desktop.mp4",
+  heroPoster: "/cred/hero-poster.jpg",
+  phoneVideo: "/cred/phone-ticker.mp4",
+  phonePoster: "/cred/phone-ticker-poster.jpg",
+  cardsVideo: "/cred/ccbp-fold.mp4",
+  cardsPoster: "/cred/ccbp-fold-poster.jpg",
+  rewardsVideo: "/cred/rewards.mp4",
+  rewardsPoster: "/cred/rewards-poster.jpg",
+  ctaFold: "/cred/cta-fold.png",
+  qr: "/cred/qr-final.png",
+  logo: "/cred/logo.png",
+  footerLogo: "/cred/footer-logo.png",
+  datasafe: "/cred/datasafe.png",
+  ratingStars: "/cred/rating-stars.png",
+  securityBadges: "/cred/security-badges.png",
+  cardBanner: "/cred/card-banner.png",
+  nowLive: "/cred/now-live.png",
+  products: [
+    {
+      label: "SCAN & PAY",
+      title: "scan & pay any UPI QR",
+      image: "/cred/scan-n-pay.png",
+      logo: "/cred/snp-logo.png",
+    },
+    {
+      label: "UPI ON CREDIT",
+      title: "UPI payments. on credit.",
+      image: "/cred/cc-on-upi.png",
+      logo: "/cred/rupay-logo.png",
+    },
+    {
+      label: "TAP TO PAY",
+      title: "tap your phone. pay on credit.",
+      image: "/cred/tap-n-pay.png",
+      logo: "/cred/tnp-logo.png",
+    },
+    {
+      label: "PAY ANYONE",
+      title: "send money to any UPI app",
+      image: "/cred/p2p.png",
+      logo: "/cred/p2p-logo.png",
+    },
+    {
+      label: "CRED GARAGE",
+      title: "manage your cars' vitals",
+      image: "/cred/garage.png",
+      logo: "/cred/garage-logo.png",
+    },
+  ],
+} as const;

@@ -1,0 +1,1612 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0"
+    />
+    <meta name="theme-color" content="#1a1b1d" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://cred.club/assets/icons/og-image.png"
+    />
+    <meta
+      name="twitter:image"
+      content="https://cred.club/assets/icons/og-image.png"
+    />
+    <link
+      rel="shortcut icon"
+      type="image/png"
+      href="https://cred.club/assets/icons/logo.png"
+    />
+    <link rel="canonical" href="https://cred.club/security" />
+    <title>security - CRED</title>
+    <meta
+      name="description"
+      content="check out the Best practices that we follow at CRED to ensure the security."
+    />
+    <meta property="og:title" content="security - CRED" />
+    <meta
+      property="og:description"
+      content="check out the Best practices that we follow at CRED to ensure the security."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@CRED_club" />
+    <meta name="twitter:title" content="security - CRED" />
+    <meta
+      name="twitter:description"
+      content="check out the Best practices that we follow at CRED to ensure the security."
+    />
+    <meta name="next-head-count" content="16" />
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-K39WXPP");
+    </script>
+    <script>
+      (function (c, a) {
+        if (!a.__SV) {
+          var b = window;
+          try {
+            var d,
+              m,
+              j,
+              k = b.location,
+              f = k.hash;
+            d = function (a, b) {
+              return (m = a.match(RegExp(b + "=([^&]*)"))) ? m[1] : null;
+            };
+            f &&
+              d(f, "state") &&
+              ((j = JSON.parse(decodeURIComponent(d(f, "state")))),
+              "mpeditor" === j.action &&
+                (b.sessionStorage.setItem("_mpcehash", f),
+                history.replaceState(
+                  j.desiredHash || "",
+                  c.title,
+                  k.pathname + k.search,
+                )));
+          } catch (n) {}
+          var l, h;
+          window.mixpanel = a;
+          a._i = [];
+          a.init = function (b, d, g) {
+            function c(b, i) {
+              var a = i.split(".");
+              2 == a.length && ((b = b[a[0]]), (i = a[1]));
+              b[i] = function () {
+                b.push([i].concat(Array.prototype.slice.call(arguments, 0)));
+              };
+            }
+            var e = a;
+            "undefined" !== typeof g ? (e = a[g] = []) : (g = "mixpanel");
+            e.people = e.people || [];
+            e.toString = function (b) {
+              var a = "mixpanel";
+              "mixpanel" !== g && (a += "." + g);
+              b || (a += " (stub)");
+              return a;
+            };
+            e.people.toString = function () {
+              return e.toString(1) + ".people (stub)";
+            };
+            l =
+              "disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(
+                " ",
+              );
+            for (h = 0; h < l.length; h++) c(e, l[h]);
+            var f = "set set_once union unset remove delete".split(" ");
+            e.get_group = function () {
+              function a(c) {
+                b[c] = function () {
+                  call2_args = arguments;
+                  call2 = [c].concat(Array.prototype.slice.call(call2_args, 0));
+                  e.push([d, call2]);
+                };
+              }
+              for (
+                var b = {},
+                  d = ["get_group"].concat(
+                    Array.prototype.slice.call(arguments, 0),
+                  ),
+                  c = 0;
+                c < f.length;
+                c++
+              )
+                a(f[c]);
+              return b;
+            };
+            a._i.push([b, d, g]);
+          };
+          a.__SV = 1.2;
+          b = c.createElement("script");
+          b.type = "text/javascript";
+          b.async = !0;
+          b.src =
+            "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL
+              ? MIXPANEL_CUSTOM_LIB_URL
+              : "file:" === c.location.protocol &&
+                  "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match("/^///")
+                ? "https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js"
+                : "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";
+          d = c.getElementsByTagName("script")[0];
+          d.parentNode.insertBefore(b, d);
+        }
+      })(document, window.mixpanel || []);
+      mixpanel.init("7f21b0f2fb608279feacb54986fd1354");
+      mixpanel.track("page_view", {
+        path: window.location.pathname,
+        source: new URLSearchParams(window.location.search).get("source") ?? "",
+      });
+      window.addEventListener(
+        "load",
+        function () {
+          var totalFolds = Math.floor(
+            document.body.clientHeight / window.innerHeight,
+          );
+          var maxFold = 1;
+          // console.log("content height",document.body.clientHeight,"total Folds", totalFolds);
+          var scrollHandler = function () {
+            var fold = Math.floor(window.scrollY / window.innerHeight) + 1;
+            if (fold > maxFold) {
+              // console.log(fold);
+              mixpanel.track("page_scrolled", {
+                path: window.location.pathname,
+                fold: fold,
+                total_folds: totalFolds,
+              });
+              maxFold = fold;
+            }
+            if (fold == totalFolds) {
+              document.removeEventListener("scroll", scrollHandler);
+            }
+          };
+          document.addEventListener("scroll", scrollHandler);
+        },
+        false,
+      );
+    </script>
+    <script>
+      (function (sa, fbc) {
+        function load(f, c) {
+          var a = document.createElement("script");
+          a.async = 1;
+          a.src = f;
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(a, s);
+        }
+        load(sa);
+        window.addEventListener("load", function () {
+          firebase.initializeApp(fbc).performance();
+        });
+      })(
+        "https://www.gstatic.com/firebasejs/8.9.1/firebase-performance-standalone.js",
+        {
+          apiKey: "AIzaSyDQUnXd3rKMz52M6Pkc_4Ak83HNYRlnOXU",
+          authDomain: "webserverprod.firebaseapp.com",
+          databaseURL: "https://webserverprod.firebaseio.com",
+          projectId: "webserverprod",
+          storageBucket: "webserverprod.appspot.com",
+          messagingSenderId: "254853244347",
+          appId: "1:254853244347:web:9f52689aaa9579ed81909e",
+          measurementId: "G-QL7LBVGZF3",
+        },
+      );
+    </script>
+    <script
+      async=""
+      src="https://www.google.com/recaptcha/api.js?render=6LcwXdAZAAAAABZIq76C7aC8s3IZ7pX_9hwEBse4"
+    ></script>
+    <noscript data-n-css=""></noscript>
+    <script
+      defer=""
+      nomodule=""
+      src="https://web-assets.cred.club/_next/static/chunks/polyfills-c67a75d1b6f99dc8.js"
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/chunks/webpack-0c5839ee7343f257.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/chunks/framework-a070cbfff3c750c5.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/chunks/main-5ad287f3a8bc4c8f.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/chunks/pages/_app-90681d2e9da70474.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/chunks/5633-90f545e51aa7233a.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/chunks/5379-435b67ddedae5328.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/chunks/7859-54d7d4487094b9fd.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/chunks/pages/security-72a9ea6efa893628.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/Xb8jFx_w4dWM2o-3eZo95/_buildManifest.js"
+      defer=""
+    ></script>
+    <script
+      src="https://web-assets.cred.club/_next/static/Xb8jFx_w4dWM2o-3eZo95/_ssgManifest.js"
+      defer=""
+    ></script>
+    <style data-styled="" data-styled-version="5.3.5">
+      @font-face {
+        font-family: "gilroy-blackitalic";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-BlackItalic.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-BlackItalic.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "gilroy-extrabold";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-ExtraBold.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-ExtraBold.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "gilroy-bold";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-Bold.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-Bold.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "gilroy-semibold";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-SemiBold.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-SemiBold.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "gilroy-medium";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-Medium.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-Medium.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "gilroy-regular";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-Regular.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-Regular.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "gilroy-thin";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-Thin.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/Gilroy-Thin.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "cirka-light";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Light.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Light.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "cirka-regular";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Regular.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Regular.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "cirka-medium";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Medium.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Medium.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "cirka-semibold";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Semibold.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Semibold.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      @font-face {
+        font-family: "cirka-bold";
+        src:
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Bold.woff")
+            format("woff"),
+          url("https://web-assets.cred.club/_next/assets/fonts/PPCirka-Bold.woff2")
+            format("woff2");
+        font-weight: normal;
+        font-style: normal;
+      } /*!sc*/
+      data-styled.g1[id="sc-global-cGPSdu1"] {
+        content: "sc-global-cGPSdu1,";
+      } /*!sc*/
+      * {
+        -webkit-box-sizing: border-box;
+        -moz-box-sizing: border-box;
+        -ms-box-sizing: border-box;
+        -o-box-sizing: border-box;
+        box-sizing: border-box;
+      } /*!sc*/
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      hr,
+      p,
+      blockquote,
+      dl,
+      dt,
+      dd,
+      ul,
+      ol,
+      li,
+      pre,
+      fieldset,
+      legend,
+      button,
+      input,
+      textarea,
+      th,
+      td {
+        margin: 0;
+        padding: 0;
+      } /*!sc*/
+      body {
+        font-family: "gilroy-regular";
+        font-variant-ligatures: none;
+        min-height: 100vh;
+        color: #000;
+        margin: 0;
+        padding: 0;
+        padding-top: constant(safe-area-inset-top);
+        padding-top: env(safe-area-inset-top);
+        overflow-x: hidden;
+      } /*!sc*/
+      #app {
+        position: relative;
+      } /*!sc*/
+      ul,
+      ol {
+        list-style: none;
+      } /*!sc*/
+      a {
+        -webkit-text-decoration: none;
+        text-decoration: none;
+        outline: 0;
+      } /*!sc*/
+      a:active,
+      a:focus {
+        outline: 0;
+        outline-style: none;
+        -moz-outline-style: none;
+      } /*!sc*/
+      input {
+        -webkit-appearance: none;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: inherit;
+      } /*!sc*/
+      ::-webkit-input-placeholder {
+        color: inherit;
+        opacity: 0.4;
+      } /*!sc*/
+      ::-webkit-input-placeholder {
+        color: inherit;
+        opacity: 0.4;
+      } /*!sc*/
+      ::-moz-placeholder {
+        color: inherit;
+        opacity: 0.4;
+      } /*!sc*/
+      :-ms-input-placeholder {
+        color: inherit;
+        opacity: 0.4;
+      } /*!sc*/
+      ::placeholder {
+        color: inherit;
+        opacity: 0.4;
+      } /*!sc*/
+      ::-webkit-media-controls-panel {
+        display: none !important;
+        -webkit-appearance: none;
+      } /*!sc*/
+      ::--webkit-media-controls-play-button {
+        display: none !important;
+        -webkit-appearance: none;
+      } /*!sc*/
+      ::-webkit-media-controls-start-playback-button {
+        display: none !important;
+        -webkit-appearance: none;
+      } /*!sc*/
+      .grecaptcha-badge {
+        visibility: hidden;
+      } /*!sc*/
+      data-styled.g2[id="sc-global-bWcOGk1"] {
+        content: "sc-global-bWcOGk1,";
+      } /*!sc*/
+      .QABdg {
+        background-color: #242424;
+        color: #fff;
+        padding: 100px 200px;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .QABdg {
+          padding: 30px;
+        }
+      } /*!sc*/
+      @media screen and (min-width: 481px) and (max-width: 1279px) {
+        .QABdg {
+          padding: 30px 60px;
+        }
+      } /*!sc*/
+      data-styled.g76[id="sc-132u5v8-0"] {
+        content: "QABdg,";
+      } /*!sc*/
+      .kWzWrs {
+        word-break: break-word;
+      } /*!sc*/
+      .kWzWrs span {
+        font-family: "gilroy-bold";
+        font-size: 12px;
+        opacity: 0.6;
+      } /*!sc*/
+      data-styled.g79[id="sc-132u5v8-3"] {
+        content: "kWzWrs,";
+      } /*!sc*/
+      .cqvDjv {
+        font-family: "gilroy-regular";
+        font-size: 18px;
+        -webkit-letter-spacing: 0.75px;
+        -moz-letter-spacing: 0.75px;
+        -ms-letter-spacing: 0.75px;
+        letter-spacing: 0.75px;
+        line-height: 34px;
+        color: #fff;
+        margin-bottom: 20px;
+        opacity: 0.7;
+        padding: 0 12px;
+        border-right: 1px solid #f6f6f6;
+      } /*!sc*/
+      .cqvDjv:first-child {
+        font-family: "gilroy-bold";
+        padding: 0;
+        border-right: none;
+      } /*!sc*/
+      .cqvDjv:last-child {
+        border-right: none;
+      } /*!sc*/
+      @media screen and (max-width: 1280px) {
+        .cqvDjv {
+          font-size: 12px;
+          -webkit-letter-spacing: 0.5px;
+          -moz-letter-spacing: 0.5px;
+          -ms-letter-spacing: 0.5px;
+          letter-spacing: 0.5px;
+          line-height: 23px;
+        }
+      } /*!sc*/
+      data-styled.g80[id="sc-132u5v8-4"] {
+        content: "cqvDjv,";
+      } /*!sc*/
+      .bkFedr {
+        font-family: "gilroy-bold";
+        font-size: 18px;
+        -webkit-letter-spacing: 0.75px;
+        -moz-letter-spacing: 0.75px;
+        -ms-letter-spacing: 0.75px;
+        letter-spacing: 0.75px;
+        line-height: 22px;
+        margin-bottom: 24px;
+        opacity: 0.9;
+      } /*!sc*/
+      @media screen and (max-width: 1279px) {
+        .bkFedr {
+          font-size: 12px;
+          line-height: 22px;
+          -webkit-letter-spacing: 0.5px;
+          -moz-letter-spacing: 0.5px;
+          -ms-letter-spacing: 0.5px;
+          letter-spacing: 0.5px;
+          margin-bottom: 16px;
+        }
+      } /*!sc*/
+      data-styled.g81[id="sc-132u5v8-5"] {
+        content: "bkFedr,";
+      } /*!sc*/
+      .hTFYcX {
+        font-family: "gilroy-regular";
+        font-size: 18px;
+        -webkit-letter-spacing: 0.75px;
+        -moz-letter-spacing: 0.75px;
+        -ms-letter-spacing: 0.75px;
+        letter-spacing: 0.75px;
+        line-height: 33px;
+        margin-bottom: 75px;
+        opacity: 0.7;
+      } /*!sc*/
+      @media screen and (max-width: 1279px) {
+        .hTFYcX {
+          font-size: 12px;
+          line-height: 22px;
+          -webkit-letter-spacing: 0.5px;
+          -moz-letter-spacing: 0.5px;
+          -ms-letter-spacing: 0.5px;
+          letter-spacing: 0.5px;
+          margin-bottom: 50px;
+        }
+      } /*!sc*/
+      data-styled.g82[id="sc-132u5v8-6"] {
+        content: "hTFYcX,";
+      } /*!sc*/
+      .bxvyua {
+        background-color: #161517;
+        color: #fff;
+        z-index: 20;
+        overflow: hidden;
+      } /*!sc*/
+      @media screen and (max-width: 767px) {
+        .bxvyua {
+          display: block;
+        }
+      } /*!sc*/
+      data-styled.g84[id="sc-132u5v8-8"] {
+        content: "bxvyua,";
+      } /*!sc*/
+      .gsKKkv {
+        padding: 100px 200px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-row-gap: 70px;
+      } /*!sc*/
+      @media screen and (max-width: 767px) {
+        .gsKKkv {
+          padding: 70px 30px;
+          display: block;
+        }
+      } /*!sc*/
+      @media only screen and (min-width: 481px) and (max-width: 1279px) {
+        .gsKKkv {
+          padding: 100px 60px;
+        }
+      } /*!sc*/
+      data-styled.g85[id="sc-132u5v8-9"] {
+        content: "gsKKkv,";
+      } /*!sc*/
+      .kdQCdp {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-flex-direction: column;
+        -ms-flex-direction: column;
+        flex-direction: column;
+      } /*!sc*/
+      @media screen and (max-width: 1919px) {
+        .kdQCdp {
+          margin-right: 50px;
+        }
+      } /*!sc*/
+      data-styled.g86[id="sc-132u5v8-10"] {
+        content: "kdQCdp,";
+      } /*!sc*/
+      .ihCLhs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-column-gap: 150px;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .ihCLhs {
+          grid-template-columns: 1fr;
+        }
+      } /*!sc*/
+      data-styled.g87[id="sc-132u5v8-11"] {
+        content: "ihCLhs,";
+      } /*!sc*/
+      .gRnkiE {
+        margin-bottom: 30px;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .gRnkiE {
+          margin-bottom: 5px;
+          border-top: 0.5px solid #ffffff;
+          padding-top: 15px;
+        }
+        .gRnkiE:last-child {
+          border-bottom: 0.5px solid #ffffff;
+          padding-bottom: 5px;
+        }
+      } /*!sc*/
+      data-styled.g88[id="sc-132u5v8-12"] {
+        content: "gRnkiE,";
+      } /*!sc*/
+      .MogqY {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: justify;
+        -webkit-justify-content: space-between;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        opacity: 0.4;
+      } /*!sc*/
+      @media screen and (max-width: 1279px) {
+        .MogqY {
+          font-size: 12px;
+          margin-top: 30px;
+          margin-bottom: 30px;
+          -webkit-flex-direction: column;
+          -ms-flex-direction: column;
+          flex-direction: column;
+          -webkit-box-pack: unset;
+          -webkit-justify-content: unset;
+          -ms-flex-pack: unset;
+          justify-content: unset;
+        }
+        .MogqY > p {
+          padding-bottom: 16px;
+        }
+      } /*!sc*/
+      data-styled.g89[id="sc-132u5v8-13"] {
+        content: "MogqY,";
+      } /*!sc*/
+      .fcReWm {
+        font-size: 21px;
+      } /*!sc*/
+      data-styled.g90[id="sc-132u5v8-14"] {
+        content: "fcReWm,";
+      } /*!sc*/
+      .cAIwMN {
+        max-width: 500px;
+      } /*!sc*/
+      data-styled.g91[id="sc-132u5v8-15"] {
+        content: "cAIwMN,";
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .ziRtB {
+          display: block;
+        }
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .sFMLa {
+          display: none;
+        }
+      } /*!sc*/
+      data-styled.g92[id="sc-132u5v8-16"] {
+        content: "ziRtB,sFMLa,";
+      } /*!sc*/
+      .jJsnXv {
+        line-height: 32px;
+        margin-bottom: 20px;
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: justify;
+        -webkit-justify-content: space-between;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+      } /*!sc*/
+      data-styled.g93[id="sc-132u5v8-17"] {
+        content: "jJsnXv,";
+      } /*!sc*/
+      .dBWdLH {
+        color: inherit;
+        font-family: "gilroy-regular";
+        font-size: 18px;
+        -webkit-letter-spacing: 0.75px;
+        -moz-letter-spacing: 0.75px;
+        -ms-letter-spacing: 0.75px;
+        letter-spacing: 0.75px;
+        line-height: 33px;
+        margin-bottom: 10px;
+        display: block;
+        opacity: 0.7;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .dBWdLH {
+          padding-left: 15px;
+        }
+      } /*!sc*/
+      @media screen and (max-width: 1279px) {
+        .dBWdLH {
+          font-size: 12px;
+          line-height: 22px;
+          -webkit-letter-spacing: 0.5px;
+          -moz-letter-spacing: 0.5px;
+          -ms-letter-spacing: 0.5px;
+          letter-spacing: 0.5px;
+          margin-bottom: 10px;
+        }
+      } /*!sc*/
+      data-styled.g94[id="sc-132u5v8-18"] {
+        content: "dBWdLH,";
+      } /*!sc*/
+      .kzBPGX {
+        margin-top: 100px;
+        margin-bottom: 40px;
+        width: 405px;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .kzBPGX {
+          margin-top: 50px;
+          margin-bottom: 20px;
+          width: 250px;
+        }
+      } /*!sc*/
+      @media screen and (min-width: 481px) and (max-width: 1279px) {
+        .kzBPGX {
+          margin-top: 70px;
+          margin-bottom: 25px;
+          width: 290px;
+        }
+      } /*!sc*/
+      data-styled.g95[id="sc-132u5v8-19"] {
+        content: "kzBPGX,";
+      } /*!sc*/
+      .jFxLHt {
+        width: 168px;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .jFxLHt {
+          width: 70px;
+        }
+      } /*!sc*/
+      data-styled.g96[id="sc-132u5v8-20"] {
+        content: "jFxLHt,";
+      } /*!sc*/
+      .geRkFh {
+        font-family: "gilroy-regular";
+        font-size: 18px;
+        -webkit-letter-spacing: 0.75px;
+        -moz-letter-spacing: 0.75px;
+        -ms-letter-spacing: 0.75px;
+        letter-spacing: 0.75px;
+        line-height: 34px;
+        color: #fff;
+        margin-bottom: 20px;
+        opacity: 0.7;
+        padding: 0 15px;
+        border-right: 1px solid #f6f6f6;
+      } /*!sc*/
+      .geRkFh:first-child {
+        padding: 0;
+        padding-right: 15px;
+      } /*!sc*/
+      .geRkFh:last-child {
+        border-right: none;
+      } /*!sc*/
+      @media screen and (max-width: 1279px) {
+        .geRkFh {
+          font-size: 12px;
+          -webkit-letter-spacing: 0.5px;
+          -moz-letter-spacing: 0.5px;
+          -ms-letter-spacing: 0.5px;
+          letter-spacing: 0.5px;
+          line-height: 23px;
+        }
+      } /*!sc*/
+      data-styled.g97[id="sc-132u5v8-21"] {
+        content: "geRkFh,";
+      } /*!sc*/
+      .ePqzpA {
+        width: 12px;
+        -webkit-transform: rotate(45deg);
+        -ms-transform: rotate(45deg);
+        transform: rotate(45deg);
+        -webkit-transition: 0.3s ease-in-out;
+        transition: 0.3s ease-in-out;
+      } /*!sc*/
+      @media screen and (min-width: 481px) {
+        .ePqzpA {
+          display: none;
+        }
+      } /*!sc*/
+      .AiInd {
+        width: 12px;
+        -webkit-transform: rotate(0deg);
+        -ms-transform: rotate(0deg);
+        transform: rotate(0deg);
+        -webkit-transition: 0.3s ease-in-out;
+        transition: 0.3s ease-in-out;
+      } /*!sc*/
+      @media screen and (min-width: 481px) {
+        .AiInd {
+          display: none;
+        }
+      } /*!sc*/
+      data-styled.g98[id="sc-132u5v8-22"] {
+        content: "ePqzpA,AiInd,";
+      } /*!sc*/
+      .hBUjKF {
+        -webkit-align-self: baseline;
+        -ms-flex-item-align: baseline;
+        align-self: baseline;
+      } /*!sc*/
+      data-styled.g99[id="sc-132u5v8-23"] {
+        content: "hBUjKF,";
+      } /*!sc*/
+      .GASOy {
+        -webkit-align-self: baseline;
+        -ms-flex-item-align: baseline;
+        align-self: baseline;
+      } /*!sc*/
+      data-styled.g100[id="sc-132u5v8-24"] {
+        content: "GASOy,";
+      } /*!sc*/
+      .hCldjG {
+        color: #000000;
+        font-size: 16px;
+        -webkit-letter-spacing: 0.4px;
+        -moz-letter-spacing: 0.4px;
+        -ms-letter-spacing: 0.4px;
+        letter-spacing: 0.4px;
+        line-height: 24px;
+        margin: 125px auto;
+        padding: 0 200px;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .hCldjG {
+          padding: 0 40px;
+          margin: 25px auto;
+          font-size: 13px;
+        }
+      } /*!sc*/
+      data-styled.g154[id="sc-mp0306-0"] {
+        content: "hCldjG,";
+      } /*!sc*/
+      .hBqLhy {
+        font-size: 80px;
+        font-family: "gilroy-extrabold";
+        -webkit-letter-spacing: -0.18px;
+        -moz-letter-spacing: -0.18px;
+        -ms-letter-spacing: -0.18px;
+        letter-spacing: -0.18px;
+        line-height: 69px;
+        white-space: pre-line;
+        margin-top: 120px;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .hBqLhy {
+          font-size: 55px;
+          line-height: 45px;
+          margin-top: 60px;
+          white-space: inherit;
+        }
+      } /*!sc*/
+      data-styled.g155[id="sc-mp0306-1"] {
+        content: "hBqLhy,";
+      } /*!sc*/
+      .iLoOjr {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-pack: justify;
+        -webkit-justify-content: space-between;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+        -webkit-align-items: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+      } /*!sc*/
+      data-styled.g157[id="sc-mp0306-3"] {
+        content: "iLoOjr,";
+      } /*!sc*/
+      .gpIDBm {
+        display: -webkit-box;
+        display: -webkit-flex;
+        display: -ms-flexbox;
+        display: flex;
+      } /*!sc*/
+      .gpIDBm div {
+        margin-left: 20px;
+      } /*!sc*/
+      data-styled.g158[id="sc-mp0306-4"] {
+        content: "gpIDBm,";
+      } /*!sc*/
+      .gTWLdM {
+        margin-top: 30px;
+        margin-bottom: 180px;
+      } /*!sc*/
+      .gTWLdM .word-break {
+        word-break: normal;
+        overflow-wrap: break-word;
+        -webkit-hyphens: none;
+        -moz-hyphens: none;
+        -ms-hyphens: none;
+        hyphens: none;
+      } /*!sc*/
+      .gTWLdM h2 {
+        font-family: "gilroy-bold";
+        font-size: 30px;
+      } /*!sc*/
+      .gTWLdM h3 {
+        font-family: "gilroy-bold";
+        font-size: 24px;
+      } /*!sc*/
+      .gTWLdM h4 {
+        font-family: "gilroy-bold";
+      } /*!sc*/
+      .gTWLdM p {
+        margin-top: 30px;
+        word-break: normal;
+        overflow-wrap: break-word;
+        -webkit-hyphens: none;
+        -moz-hyphens: none;
+        -ms-hyphens: none;
+        hyphens: none;
+      } /*!sc*/
+      .gTWLdM section {
+        margin-top: 45px;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .gTWLdM section {
+          margin-top: 30px;
+        }
+      } /*!sc*/
+      .gTWLdM ol,
+      .gTWLdM ul {
+        margin-left: 20px;
+      } /*!sc*/
+      .gTWLdM li {
+        margin-bottom: 5px;
+        word-break: normal;
+        overflow-wrap: break-word;
+        -webkit-hyphens: none;
+        -moz-hyphens: none;
+        -ms-hyphens: none;
+        hyphens: none;
+      } /*!sc*/
+      .gTWLdM .wrapper {
+        margin-top: 100px;
+      } /*!sc*/
+      .gTWLdM .terms ol {
+        list-style-type: lower-alpha;
+      } /*!sc*/
+      .gTWLdM .terms a {
+        -webkit-text-decoration: underline;
+        text-decoration: underline;
+      } /*!sc*/
+      .gTWLdM b,
+      .gTWLdM strong {
+        font-family: "gilroy-bold";
+      } /*!sc*/
+      .gTWLdM a {
+        color: #000000;
+      } /*!sc*/
+      .gTWLdM .credxwrapper ul {
+        list-style: disc;
+        margin-top: 20px;
+        margin-left: 25px;
+      } /*!sc*/
+      .gTWLdM .hr-line {
+        margin: 40px 0;
+      } /*!sc*/
+      .gTWLdM .eop-section {
+        margin-bottom: 80px;
+      } /*!sc*/
+      data-styled.g160[id="sc-mp0306-6"] {
+        content: "gTWLdM,";
+      } /*!sc*/
+      .dDjFzF {
+        border: 1px solid #000000;
+        border-radius: 32px;
+        text-align: center;
+        color: #000000;
+        font-size: 18px;
+        font-family: "gilroy-semibold";
+        cursor: pointer;
+        padding: 12px 32px;
+        outline: none;
+      } /*!sc*/
+      @media screen and (max-width: 480px) {
+        .dDjFzF {
+          font-size: 12px;
+          padding: 12px 18px;
+        }
+      } /*!sc*/
+      data-styled.g161[id="sc-mp0306-7"] {
+        content: "dDjFzF,";
+      } /*!sc*/
+    </style>
+  </head>
+  <body>
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-K39WXPP"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <div id="__next" data-reactroot="">
+      <section class="sc-mp0306-0 hCldjG">
+        <div class="sc-mp0306-3 iLoOjr">
+          <svg xmlns="http://www.w3.org/2000/svg" width="49" height="66">
+            <defs></defs>
+            <path
+              fill="#020202"
+              fill-rule="evenodd"
+              d="M42.9266349 63.2561842h-1.7511798l.0091994-7.2355399 1.7419804-.0019918c1.9649772 0 3.3223133 1.4426777 3.3223133 3.6122472 0 2.1692677-1.3573361 3.6252845-3.3223133 3.6252845zm0-9.9527982h-4.60922v12.6547255h4.60922C46.3740965 65.9581115 49 63.2103121 49 59.6308997c0-3.5795332-2.6259035-6.3275137-6.0733651-6.3275137zm-23.326623 5.9851025h-2.15034v-3.2645849h2.15034c.7885238 0 1.4335601.7073358 1.4335601 1.6322623 0 .9250472-.6450363 1.6323226-1.4335601 1.6323226zm1.9891109 2.0493967c1.3799763-.7073962 2.3117485-2.121947 2.3117485-3.6817193 0-2.4121484-1.9174866-4.3527799-4.3008594-4.3527799h-5.0175796v12.6955879h2.8672396v-4.1713436h1.3619358l2.3654517 4.1713436h3.082172l-2.6701086-4.6610887zm13.5936713 1.9182386v2.7152665H27.038001V53.303386h8.1447931v2.7152665H29.899028v2.1710784h4.6507369v2.7506363H29.899028v2.3157566h5.2837661zM0 59.6517232c0-3.5928119 2.63665611-6.3483372 6.27264659-6.3483372 2.18851179 0 4.11860281 1.0987576 5.16978861 2.8252388l-2.37805616 1.3954174c-.5341651-.9417664-1.56814672-1.4998972-2.79173245-1.4998972-2.13683959 0-3.51544192 1.4475064-3.51544192 3.6275782 0 2.1800114 1.37860233 3.6276988 3.51544192 3.6276988 1.22358573 0 2.27465203-.5581307 2.79173245-1.4999574l2.37805616 1.3952362C10.4084536 64.9013027 8.47842227 66 6.27264659 66 2.63665611 66 0 63.2444747 0 59.6517232zm18.6354443-40.2220499v6.4385724l5.834538 3.3079824 6.4491087-3.6367526 1.086072 1.9662837-6.9934888 3.9437938c-.1686962.095245-.3558512.1428071-.5430658.1428071-.1879912 0-.3759825-.0479846-.5452164-.1440142l-6.9474915-3.9389049c-.3515501-.1992419-.5691707-.5746688-.5691707-.9819045v-7.0978632h2.2287145zm-7.8165402 10.4072338V12.3888484c0-.6218085.4989802-1.1259791 1.1143871-1.1259791h18.1070737v2.2518978H13.0476186v15.6601331l11.4207508 6.4183525 11.4272621-6.4311484v-6.9175738h2.2286549v7.5792186c0 .4085031-.2189946.7849562-.5720979.9837152l-12.5413506 7.0579666c-.1683976.0948224-.3553135.1422638-.5422295.1422638-.1866173 0-.3732346-.0472603-.5416322-.1419621l-12.5353769-7.0448085c-.353402-.1986383-.5726952-.575212-.5726952-.984017zM35.8928837 7.87805117H16.1110334V5.62615332h20.8961777c.6154069 0 1.1143274.50417065 1.1143274 1.1259791v9.86268368h-2.2286548V7.87805117zm5.6343007 24.60344313l-17.0577397 9.432512-16.99680835-9.4314255V2.25195821H41.5271844V32.4814943zM42.6415716 0H6.3582492c-.61534719 0-1.1143274.50417065-1.1143274 1.1259791v32.0228336c0 .4107968.22144375.7890606.57783258.9867935L23.9321136 44.1848565c.1670834.0927703.3517891.1391253.5364948.1391253.1842278 0 .3683959-.0461135.5348819-.1382803l18.1729632-10.0492503c.3571654-.1974915.5794455-.5761174.5794455-.9876385V1.1259791C43.755899.50417065 43.2569188 0 42.6415716 0z"
+              opacity=".94999999"
+            ></path>
+          </svg>
+          <div class="sc-mp0306-4 gpIDBm">
+            <a href="/" class="sc-mp0306-7 dDjFzF">Go back to website</a>
+          </div>
+        </div>
+        <div class="sc-mp0306-1 hBqLhy">security</div>
+        <div class="sc-mp0306-6 gTWLdM">
+          <div class="wrapper">
+            <section>
+              <h4>Best practices to follow</h4>
+              <p>
+                We have always placed your security first on CRED. To ensure
+                maximum security, we have made a simple list of security
+                to-do&#x27;s you can follow:
+              </p>
+              <br />
+              <ul style="list-style-type: disc">
+                <li>
+                  never divulge your personal bank details like card number,
+                  CVV, PIN, and OTP in any medium, including calls, texts, or
+                  emails.
+                </li>
+                <li>
+                  we will never, ever ask you for any of the sensitive details
+                  mentioned above.
+                </li>
+                <li>
+                  we will never call you and ask to do any payment transaction
+                  on the app or install any remote access software such as
+                  teamviewer, anydesk, etc.
+                </li>
+                <li>never respond to such emails, texts, or phone calls.</li>
+                <li>
+                  our customer support can only be reached via the app. please
+                  do not engage with phone numbers that claim to be of our
+                  support team.
+                </li>
+              </ul>
+            </section>
+            <section>
+              <h4>Privacy Practices</h4>
+              <p>
+                We do not sell your personal information to or share it with
+                unaffiliated third parties for their own advertising or
+                marketing purposes without your explicit consent
+              </p>
+              <p>
+                Check out our<!-- -->
+                <a href="/privacy" style="text-decoration: underline"
+                  >Privacy Policy</a
+                >
+                <!-- -->for more information
+              </p>
+            </section>
+            <section>
+              <h4>Cloud Infrastructure</h4>
+              <p>
+                CRED is hosted on a Virtual Private Cloud on Amazon Web Services
+                which provides a secure and scalable technology platform to
+                ensure we can provide you services securely and reliably.
+              </p>
+            </section>
+            <section>
+              <h4>Perimeter Security</h4>
+              <p>
+                We have deployed Defence in Depth Architecture using a network
+                firewall, web application firewall, DDoS protection layer, and a
+                content delivery network.
+              </p>
+              <p>
+                Our infrastructure is launched in compliance with the AWS Well
+                Architected Framework and from the security perspective
+                incorporating practices from the AWS Cloud Adoption Framework
+              </p>
+              <p>
+                We have a 3-Tier Architecture which incorporates best practices
+                from various standards and certifications
+              </p>
+              <p>
+                We have strict network segmentation and isolation of
+                environments and services in place.
+              </p>
+            </section>
+            <section>
+              <h4>Host Security</h4>
+              <p>
+                We use industry leading solutions around anti-virus,
+                anti-malware, intrusion prevention systems, intrusion detection
+                systems, file integrity monitoring, application control,
+                application and audit log aggregation, and automated patching
+              </p>
+              <p>
+                All our servers are launched using the Center for Internet
+                Security Benchmarks for Amazon Linux.
+              </p>
+            </section>
+            <section>
+              <h4>Data Security</h4>
+              <p>
+                We employ separation of environments and segregation of duties
+                and have strict role-based access control on a documented,
+                authorized, need-to-use basis
+              </p>
+              <p>
+                We use key management services to limit access to data except
+                the data team
+              </p>
+              <p>
+                Stored data is protected by encryption at rest and sensitive
+                data by application level encryption
+              </p>
+              <p>
+                We use data replication for data resiliency, snapshotting for
+                data durability and backup/restore testing for data reliability.
+              </p>
+            </section>
+            <section>
+              <h4>Incident and Change Management</h4>
+              <p>
+                We have deployed mature processes around Change Management which
+                enables us to release thoroughly tested features for you both
+                reliably and securely enabling you to enjoy the CRED experience
+                with maximum assurance
+              </p>
+              <p>
+                We have a very aggressive stance on Incident Management on both
+                Systems downtime and Security and have a Network Operations
+                Center and an Information Security Management System in place
+                which quickly reacts, remediates or escalates any Incidents
+                arising out of planned or unplanned changes.
+              </p>
+            </section>
+            <section>
+              <h4>Vulnerability Assessment and Penetration Testing</h4>
+              <p>
+                We have an inhouse network security team which uses industry
+                leading products to conduct manual and automated VA/PT
+                activities
+              </p>
+              <p>
+                We employ both static application security testing and dynamic
+                application security testing which is incorporated into our
+                continuous integration / continuous deployment pipeline
+              </p>
+              <p>
+                We also leverage CERT-IN certified auditors to do periodic
+                external security testing and audits.
+              </p>
+            </section>
+            <section>
+              <h4>Standards and Certifications</h4>
+              <p>
+                We are committed to maintaining the highest standards of
+                information security, data privacy, and regulatory compliance.
+                As part of this commitment, we have achieved the following
+                certifications and implemented robust, industry-aligned
+                controls:
+              </p>
+              <p>
+                <b>PCI DSS v4.0.1 (Level 1) Certified</b> - We are a Level 1 PCI
+                DSS v4.0.1 certified organization, demonstrating our adherence
+                to stringent security requirements defined by the PCI Security
+                Standards Council. This ensures secure handling of cardholder
+                data across all payment processing environments.
+              </p>
+              <p>
+                <b>UPI Compliance – NPCI Circulars 15B &amp; 32</b> - We have
+                successfully completed UPI compliance in line with NPCI
+                Circulars 15B and 32. Our systems are periodically audited by
+                CERT-In empanelled assessors to ensure adherence to NPCI’s UPI
+                operational and security mandates.
+              </p>
+              <p>
+                <b>RBI Tokenisation Compliance</b> - We fully comply with the
+                Reserve Bank of India’s tokenisation guidelines for both
+                card-on-file and device-based tokenisation. Our systems enable
+                secure generation, storage, and lifecycle management of tokens,
+                protecting sensitive cardholder data during digital
+                transactions.
+              </p>
+              <p>
+                <b>ISO/IEC 27001:2022 Certified</b> - Our ISO/IEC 27001:2022
+                certification confirms the implementation of a comprehensive
+                Information Security Management System (ISMS), enabling
+                structured risk management and the protection of critical
+                information assets.
+              </p>
+              <p>
+                <b>ISO/IEC 27701:2019 Certified</b> - We are ISO/IEC 27701:2019
+                certified for our Privacy Information Management System (PIMS),
+                extending our ISMS framework to address data privacy
+                requirements and ensuring responsible handling of Personally
+                Identifiable Information (PII).
+              </p>
+              <p>
+                <b>Data Localisation Compliance – RBI Guidelines</b> - In
+                accordance with the Reserve Bank of India’s data localisation
+                mandates, all customer data is securely hosted within India. We
+                operate entirely from cloud infrastructure located in AWS’s
+                Mumbai and Hyderabad regions, ensuring full compliance with
+                geographic data residency norms.
+              </p>
+              <p>
+                <b>CICRA &amp; Credit Information Regulations Compliance</b> -
+                We adhere to the Credit Information Companies (Regulation) Act,
+                2005, specifically complying with Sections 19, 20, and 22, as
+                well as the Credit Information Companies Rules, 2006, including
+                Rules 18(b), 23, 28, and 29. These provisions govern the secure
+                collection, processing, usage, and disclosure of credit-related
+                information. Our policies, procedures, and systems are designed
+                to ensure responsible handling of credit data in accordance with
+                regulatory expectations set by the RBI and integrated Credit
+                Information Companies.
+              </p>
+              <p>
+                All compliance/audit statuses will be updated in this section in
+                this policy.
+              </p>
+            </section>
+            <section>
+              <h4>Responsible Disclosure</h4>
+              <p>
+                We at CRED are committed about our customer&#x27;s data and
+                privacy
+              </p>
+              <p>
+                We blend security at multiple steps within our products with
+                state of the art technology to ensure our systems maintain
+                strong security measures
+              </p>
+              <p>
+                The overall data and privacy security design allows us defend
+                our systems ranging from low hanging issue up to sophisticated
+                attacks
+              </p>
+              <p>
+                If you are a security enthusiast or a researcher and you have
+                found a possible security vulnerability on CRED products, we
+                encourage you to report the issue to us responsibly
+              </p>
+              <p>
+                You could submit a bug report to us at security@cred.club with
+                detailed steps required to reproduce the vulnerability
+              </p>
+              <p>
+                We shall put best of our efforts to investigate and fix the
+                legitimate issues in a reasonable time frame, meanwhile,
+                requesting you not to publicly disclose it.
+              </p>
+            </section>
+          </div>
+        </div>
+      </section>
+      <footer class="sc-132u5v8-8 bxvyua">
+        <div class="sc-132u5v8-0 QABdg">
+          <div class="sc-132u5v8-3 kWzWrs">
+            <a href="/calculators" class="sc-132u5v8-4 cqvDjv">calculators:</a
+            ><a href="/calculators/sip-calculator" class="sc-132u5v8-4 cqvDjv"
+              >SIP calculator</a
+            ><a href="/calculators/emi-calculator" class="sc-132u5v8-4 cqvDjv"
+              >EMI calculator</a
+            ><a href="/calculators/ppf-calculator" class="sc-132u5v8-4 cqvDjv"
+              >PPF calculator</a
+            ><a
+              href="/calculators/home-loan-calculator"
+              class="sc-132u5v8-4 cqvDjv"
+              >home loan calculator</a
+            ><a
+              href="/calculators/car-loan-calculator"
+              class="sc-132u5v8-4 cqvDjv"
+              >car loan calculator</a
+            ><a
+              href="/calculators/fixed-deposit-calculator"
+              class="sc-132u5v8-4 cqvDjv"
+              >fixed deposit calculator</a
+            ><a href="/calculators/rd-calculator" class="sc-132u5v8-4 cqvDjv"
+              >recurring deposit calculator</a
+            ><a
+              href="/calculators/simple-loan-calculator"
+              class="sc-132u5v8-4 cqvDjv"
+              >simple loan calculator</a
+            ><a
+              href="/calculators/compound-interest-calculator"
+              class="sc-132u5v8-4 cqvDjv"
+              >compound interest calculator</a
+            >
+          </div>
+          <div style="margin-top: 20px" class="sc-132u5v8-3 kWzWrs">
+            <a
+              href="/credit-card-bill-payment-online"
+              class="sc-132u5v8-4 cqvDjv"
+              >credit card bill payment:</a
+            ><a
+              href="/credit-card-bill-payment-online/american-express"
+              class="sc-132u5v8-4 cqvDjv"
+              >American Express</a
+            ><a
+              href="/credit-card-bill-payment-online/standard-chartered-bank"
+              class="sc-132u5v8-4 cqvDjv"
+            >
+              Standard Chartered</a
+            ><a
+              href="/credit-card-bill-payment-online/hdfc-bank"
+              class="sc-132u5v8-4 cqvDjv"
+            >
+              HDFC</a
+            ><a
+              href="/credit-card-bill-payment-online/icici-bank"
+              class="sc-132u5v8-4 cqvDjv"
+              >ICICI</a
+            ><a
+              href="/credit-card-bill-payment-online/state-bank-of-india"
+              class="sc-132u5v8-4 cqvDjv"
+              >SBI</a
+            ><a
+              href="/credit-card-bill-payment-online/axis-bank"
+              class="sc-132u5v8-4 cqvDjv"
+            >
+              AXIS</a
+            ><a
+              href="/credit-card-bill-payment-online/rbl-bank"
+              class="sc-132u5v8-4 cqvDjv"
+              >RBL</a
+            ><a
+              href="/credit-card-bill-payment-online/punjab-national-bank"
+              class="sc-132u5v8-4 cqvDjv"
+              >PNB</a
+            ><a
+              href="/credit-card-bill-payment-online/yes-bank"
+              class="sc-132u5v8-4 cqvDjv"
+              >YES Bank</a
+            >
+          </div>
+        </div>
+        <div class="sc-132u5v8-9 gsKKkv">
+          <div class="sc-132u5v8-10 kdQCdp">
+            <img
+              src="https://web-images.credcdn.in/_next/assets/images/home-page/cred-logo-horizontal.png"
+              alt="cred logo"
+              class="sc-132u5v8-20 jFxLHt"
+            /><img
+              src="https://web-images.credcdn.in/_next/assets/images/home-page/security-logos.png"
+              alt="security logo"
+              class="sc-132u5v8-19 kzBPGX"
+            />
+            <div class="sc-132u5v8-5 sc-132u5v8-14 bkFedr fcReWm">
+              complete security. no asterisks.
+            </div>
+            <div class="sc-132u5v8-6 sc-132u5v8-15 hTFYcX cAIwMN">
+              CRED encrypts all data and transactions to ensure a completely
+              secure experience for our members.
+            </div>
+          </div>
+          <div class="sc-132u5v8-11 ihCLhs">
+            <div class="sc-132u5v8-12 gRnkiE">
+              <div class="sc-132u5v8-5 sc-132u5v8-17 bkFedr jJsnXv">
+                <div>products</div>
+                <div>
+                  <img
+                    src="https://web-images.credcdn.in/_next/assets/images/home-page/plus-icon.png"
+                    class="sc-132u5v8-22 ePqzpA"
+                  />
+                </div>
+              </div>
+              <div class="sc-132u5v8-16 ziRtB">
+                <a
+                  href="https://cred.club/check-your-credit-score"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >credit score check</a
+                >
+              </div>
+            </div>
+            <div class="sc-132u5v8-12 gRnkiE">
+              <div class="sc-132u5v8-5 sc-132u5v8-17 bkFedr jJsnXv">
+                <div>CRED</div>
+                <div>
+                  <img
+                    src="https://web-images.credcdn.in/_next/assets/images/home-page/plus-icon.png"
+                    class="sc-132u5v8-22 AiInd"
+                  />
+                </div>
+              </div>
+              <div class="sc-132u5v8-16 sFMLa">
+                <a
+                  href="https://cred.club/about"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >about</a
+                ><a
+                  href="https://careers.cred.club"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >careers</a
+                ><a
+                  href="https://cred.club/customer-care"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >customer care</a
+                >
+              </div>
+            </div>
+            <div class="sc-132u5v8-12 gRnkiE">
+              <div class="sc-132u5v8-5 sc-132u5v8-17 bkFedr jJsnXv">
+                <div>resources</div>
+                <div>
+                  <img
+                    src="https://web-images.credcdn.in/_next/assets/images/home-page/plus-icon.png"
+                    class="sc-132u5v8-22 AiInd"
+                  />
+                </div>
+              </div>
+              <div class="sc-132u5v8-16 sFMLa">
+                <a
+                  href="https://engineering.cred.club"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >tech blogs</a
+                ><a
+                  href="https://cred.club/calculators"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >calculators</a
+                ><a
+                  href="https://zfrmz.in/10ASsFdqjAnCiBMpakMX"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >Dreampurse (HipBar) wallet refund form</a
+                >
+              </div>
+            </div>
+            <div class="sc-132u5v8-12 gRnkiE">
+              <div class="sc-132u5v8-5 sc-132u5v8-17 bkFedr jJsnXv">
+                <div>policy</div>
+                <div>
+                  <img
+                    src="https://web-images.credcdn.in/_next/assets/images/home-page/plus-icon.png"
+                    class="sc-132u5v8-22 AiInd"
+                  />
+                </div>
+              </div>
+              <div class="sc-132u5v8-16 sFMLa">
+                <a
+                  href="https://cred.club/security"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >security</a
+                ><a
+                  href="https://cred.club/investor-relations"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >investor relations</a
+                ><a
+                  href="https://cred.club/transaction-and-user-verification-policy"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >transaction &amp; user verification</a
+                ><a
+                  href="https://cred.club/privacy#compliance-with-google-oauth-api-scopes"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >google API disclosure</a
+                ><a
+                  href="https://cred.club/upi-faqs"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >UPI faq &amp; grievances</a
+                ><a
+                  href="https://cred.club/equal-opportunity"
+                  target="_blank"
+                  class="sc-132u5v8-18 dBWdLH"
+                  >equal opportunity policy</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="sc-132u5v8-24 GASOy">
+            <div class="sc-132u5v8-13 MogqY">
+              copyright © 2020-24 Dreamplug Technologies Pvt Ltd.
+            </div>
+          </div>
+          <div class="sc-132u5v8-23 hBUjKF">
+            <div class="sc-132u5v8-3 sc-132u5v8-25 kWzWrs ejfscx">
+              <a
+                href="https://cred.club/privacy"
+                target="_blank"
+                class="sc-132u5v8-21 geRkFh"
+                >privacy policy</a
+              ><a
+                href="https://cred.club/terms"
+                target="_blank"
+                class="sc-132u5v8-21 geRkFh"
+                >terms and conditions</a
+              ><a
+                href="https://cred.club/return-policy"
+                target="_blank"
+                class="sc-132u5v8-21 geRkFh"
+                >returns and refund</a
+              >
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script id="__NEXT_DATA__" type="application/json">
+      {
+        "props": { "pageProps": {} },
+        "page": "/security",
+        "query": {},
+        "buildId": "Xb8jFx_w4dWM2o-3eZo95",
+        "assetPrefix": "https://web-assets.cred.club",
+        "nextExport": true,
+        "autoExport": true,
+        "isFallback": false,
+        "scriptLoader": []
+      }
+    </script>
+  </body>
+</html>
